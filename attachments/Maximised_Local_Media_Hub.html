@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Maximised Local Media Hub</title>
+<style>
+:root { color-scheme: dark; }
+body { margin:0; background:#000; color:#fff; font-family:system-ui,sans-serif; }
+header { padding:12px; background:#111; display:flex; justify-content:space-between; align-items:center; }
+input, button { background:#222; color:#fff; border:1px solid #444; padding:8px; }
+#drop { border:2px dashed #444; margin:12px; padding:40px; text-align:center; }
+#player { width:100%; max-height:60vh; background:#111; }
+#list { padding:12px; }
+.item { padding:8px; border-bottom:1px solid #222; cursor:pointer; }
+.item:active { background:#222; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Local Media Hub</strong>
+  <div>
+    <input type="file" id="file" multiple accept="video/*,image/*,audio/*" style="display:none">
+    <button onclick="document.getElementById('file').click()">Load Files</button>
+  </div>
+</header>
+<div id="drop">Drop files or folders here (or use Load Files)</div>
+<video id="player" controls playsinline></video>
+<div id="list"></div>
+<script>
+const player = document.getElementById('player');
+const list = document.getElementById('list');
+const drop = document.getElementById('drop');
+let files = [];
+
+function addFiles(fileList) {
+  for (const f of fileList) {
+    if (!f.type.startsWith('video') && !f.type.startsWith('image') && !f.type.startsWith('audio')) continue;
+    files.push(f);
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.textContent = f.name + ' (' + (f.size/1024/1024).toFixed(1) + ' MB)';
+    div.onclick = () => {
+      const url = URL.createObjectURL(f);
+      player.src = url;
+      player.play();
+      document.title = f.name;
+    };
+    list.appendChild(div);
+  }
+}
+
+document.getElementById('file').onchange = e => addFiles(e.target.files);
+drop.ondragover = e => { e.preventDefault(); drop.style.borderColor = '#0af'; };
+drop.ondragleave = () => drop.style.borderColor = '#444';
+drop.ondrop = e => { e.preventDefault(); drop.style.borderColor = '#444'; addFiles(e.dataTransfer.files); };
+
+// Optional: if running under local server, try fetch /list
+if (location.protocol === 'http:' && location.hostname === '127.0.0.1') {
+  fetch('/list').then(r => r.json()).then(data => {
+    data.forEach(name => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.textContent = name + ' (server)';
+      div.onclick = () => { player.src = '/media/' + encodeURIComponent(name); player.play(); };
+      list.appendChild(div);
+    });
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>

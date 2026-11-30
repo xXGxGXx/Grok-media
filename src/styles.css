@@ -1,0 +1,99 @@
+@import "@fontsource/outfit/latin-400.css";
+@import "@fontsource/outfit/latin-500.css";
+@import "@fontsource/outfit/latin-600.css";
+@import "@fontsource/fraunces/latin-600.css";
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #141310;
+  --color-panel: #221f1a;
+  --color-raised: #2c2822;
+  --color-line: #3c362e;
+  --color-paper: #f4efe6;
+  --color-mute: #a39888;
+  --color-amber: #e6a23c;
+  --color-amber-ink: #1a1206;
+  --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  input[type="range"] {
+    accent-color: var(--color-amber);
+  }
+
+  img.still {
+    outline: 1px solid color-mix(in srgb, var(--color-paper) 12%, transparent);
+    outline-offset: -1px;
+  }
+}
+
+@layer components {
+  .dock-pad {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .lift {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-paper) 8%, transparent);
+  }
+
+  .safe-top {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .thumb-soft {
+    filter: blur(18px) brightness(0.85);
+    transform: scale(1.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Recall",
+      "hasCanvas": false,
+      "bodyTextLen": 395,
+      "bodyTextHash": "d522c33fdcd51ed7a17641673d35a931f543d2d987dc16b320d23577a2d84a1a",
+      "bodyTextPrefix": "Recall On this device. A poster never replaces the original. 4 s",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Recall",
+      "hasCanvas": false,
+      "bodyTextLen": 395,
+      "bodyTextHash": "d522c33fdcd51ed7a17641673d35a931f543d2d987dc16b320d23577a2d84a1a",
+      "bodyTextPrefix": "Recall On this device. A poster never replaces the original. 4 s",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "desktop: body text changed (489 -> 395 chars, hash mismatch)",
+    "mobile: body text changed (489 -> 395 chars, hash mismatch)"
+  ]
+}
